@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNI-DIWAS — Digital Imaging Warfare &amp; Awareness System</title>
+<style>
+
+/* =====================================================
+   FONT FACE — FuturaFuturis
+   ===================================================== */
+@font-face {
+  font-family: 'FuturaFuturis';
+  font-weight: 400;
+  font-style: normal;
+  src: local('Futura'), local('Century Gothic'), local('Trebuchet MS');
+}
+@font-face {
+  font-family: 'FuturaFuturis';
+  font-weight: 700;
+  font-style: normal;
+  src: local('Futura Bold'), local('Century Gothic Bold'), local('Trebuchet MS Bold');
+}
+
+/* =====================================================
+   DESIGN SYSTEM — LIGHT + GLASS
+   ===================================================== */
+:root {
+  --bg:            #f0f2f5;
+  --bg2:           #e8ebf0;
+  --surface:       rgba(255,255,255,0.72);
+  --surface-solid: #ffffff;
+  --glass:         rgba(255,255,255,0.55);
+  --glass-border:  rgba(255,255,255,0.85);
+  --glass-shadow:  0 8px 32px rgba(0,0,0,0.10), 0 1.5px 6px rgba(0,0,0,0.07);
+  --glass-deep:    rgba(255,255,255,0.38);
+  --tni-red:       #cc0001;
+  --tni-red2:      #e8001d;
+  --tni-gold:      #c8952a;
+  --tni-dark:      #0f1923;
+  --accent:        #1a4fa0;
+  --accent2:       #0e7c5a;
+  --text:          #0f1923;
+  --text-dim:      #4a5568;
+  --text-muted:    #8896aa;
+  --border:        rgba(0,0,0,0.09);
+  --border2:       rgba(0,0,0,0.14);
+  --danger:        #cc0001;
+  --warn:          #b7791f;
+  --ok:            #0e7c5a;
+
+  --font: 'FuturaFuturis', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  --mono: 'Courier New', 'Courier', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,79,160,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(200,149,42,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(204,0,1,0.04) 0%, transparent 70%);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--tni-red); border-radius: 2px; }
+
+/* =====================================================
+   GLASS UTILITY
+   ===================================================== */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-deep {
+  background: var(--glass-deep);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+/* =====================================================
+   NAV
+   ===================================================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  background: rgba(240,242,245,0.82);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* TNI LOGO */
+.tni-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.nav-wordmark {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--tni-dark);
+  text-transform: uppercase;
+}
+
+.nav-wordmark span { color: var(--tni-red); }
+
+.nav-divider {
+  width: 1px; height: 28px;
+  background: var(--border2);
+}
+
+.nav-subtitle {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  color: var(--text-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--tni-red); }
+
+.nav-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  background: var(--tni-red);
+  color: #fff;
+  padding: 4px 12px;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,79,160,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,79,160,0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+}
+
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--tni-red);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--tni-red); }
+
+.hero-title {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  color: var(--tni-dark);
+}
+
+.hero-title .line-red { color: var(--tni-red); display: block; }
+.hero-title .line-blue { color: var(--accent); display: block; }
+.hero-title .line-dark { color: var(--tni-dark); display: block; }
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-dim);
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--tni-red);
+  color: #fff;
+  padding: 13px 32px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 3px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(204,0,1,0.25);
+}
+.btn-primary:hover { background: var(--tni-red2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(204,0,1,0.3); }
+
+.btn-ghost {
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  color: var(--accent);
+  border: 1px solid rgba(26,79,160,0.3);
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: rgba(26,79,160,0.08); border-color: var(--accent); }
+
+/* Hero right panel */
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-stat-card {
+  padding: 20px 24px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  animation: slide-in 0.6s ease both;
+}
+.hero-stat-card:nth-child(1) { animation-delay: 0.05s; }
+.hero-stat-card:nth-child(2) { animation-delay: 0.12s; }
+.hero-stat-card:nth-child(3) { animation-delay: 0.19s; }
+.hero-stat-card:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.hero-stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--tni-red);
+  border-radius: 3px 0 0 3px;
+}
+.hero-stat-card:nth-child(2)::before { background: var(--accent); }
+.hero-stat-card:nth-child(3)::before { background: var(--tni-gold); }
+.hero-stat-card:nth-child(4)::before { background: var(--accent2); }
+
+.stat-val {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--tni-dark);
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+section {
+  padding: 96px 80px;
+  border-top: 1px solid var(--border);
+}
+
+.section-kicker {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: var(--tni-red);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 50px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  margin-bottom: 14px;
+  color: var(--tni-dark);
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 680px;
+  line-height: 1.75;
+  margin-bottom: 56px;
+}
+
+/* =====================================================
+   ARCHITECTURE DIAGRAMS
+   ===================================================== */
+.diagram-card {
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.diagram-card::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 18px; right: 22px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.diagram-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+
+svg.diag {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =====================================================
+   FEATURES GRID
+   ===================================================== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  border-radius: 16px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.13);
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--tni-red);
+  border-radius: 0 0 16px 16px;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.feature-card:hover::after { transform: scaleX(1); }
+
+.feat-num {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 60px;
+  color: rgba(0,0,0,0.05);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.feat-title {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tni-dark);
+  margin-bottom: 10px;
+}
+
+.feat-body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.feat-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  border: 1px solid rgba(26,79,160,0.3);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+/* =====================================================
+   PROTOCOL TABLE
+   ===================================================== */
+.protocol-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.proto-row {
+  display: grid;
+  grid-template-columns: 130px 220px 1fr 140px;
+  align-items: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  padding: 16px 22px;
+  transition: background 0.15s;
+}
+.proto-row:hover { background: rgba(26,79,160,0.03); }
+.proto-row.header {
+  background: var(--tni-dark);
+  color: #fff;
+  border-color: var(--tni-dark);
+}
+
+.proto-layer {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.proto-row.header .proto-layer { color: rgba(255,255,255,0.5); }
+
+.proto-name {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--tni-dark);
+  letter-spacing: 0.04em;
+}
+.proto-row.header .proto-name { color: #fff; font-size: 11px; letter-spacing: 0.16em; }
+
+.proto-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.proto-row.header .proto-desc { color: rgba(255,255,255,0.6); font-size: 11px; }
+
+.proto-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-align: center;
+  justify-self: end;
+}
+
+/* =====================================================
+   SPECS
+   ===================================================== */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.spec-card {
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.spec-card-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: var(--text-dim); }
+.spec-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  text-align: right;
+  max-width: 200px;
+}
+
+/* =====================================================
+   INTEGRATION BADGES
+   ===================================================== */
+.integrations-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.integration-badge {
+  border-radius: 12px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--tni-dark);
+  border: 1px solid var(--border2);
+  background: var(--surface-solid);
+  transition: all 0.2s;
+}
+.integration-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.int-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: blink 2s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  padding: 48px 80px;
+  border-top: 1px solid var(--border);
+  background: var(--tni-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.footer-brand span { color: var(--tni-red); }
+
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.12em;
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fade-up 0.65s ease forwards;
+}
+@keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
+
+.pulse-dot {
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+.data-anim {
+  animation: data-flow 2.8s linear infinite;
+}
+@keyframes data-flow { 0%{stroke-dashoffset:300} 100%{stroke-dashoffset:0} }
+
+.waveform-bar {
+  animation: waveform 1.2s ease-in-out infinite;
+}
+@keyframes waveform { 0%,100%{transform:scaleY(0.25)} 50%{transform:scaleY(1)} }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <!-- TNI LOGO SVG -->
+    <div class="tni-logo-wrap">
+      <svg viewBox="0 0 80 80" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring - gold -->
+        <circle cx="40" cy="40" r="38" fill="none" stroke="#c8952a" stroke-width="3"/>
+        <!-- Inner ring -->
+        <circle cx="40" cy="40" r="32" fill="#cc0001"/>
+        <!-- Star (Bintang) center - white -->
+        <polygon points="40,12 44.5,27 60,27 47.5,36 52,51 40,42 28,51 32.5,36 20,27 35.5,27"
+                 fill="#ffffff" opacity="0.95"/>
+        <!-- Bottom half solid dark (TNI badge style) -->
+        <path d="M 8 54 A 38 38 0 0 0 72 54 Z" fill="#0f1923" opacity="0.55"/>
+        <!-- TNI text at bottom -->
+        <text x="40" y="68" font-family="Century Gothic, Trebuchet MS, sans-serif" font-weight="700"
+              font-size="9" fill="#ffffff" text-anchor="middle" letter-spacing="2.5">TNI</text>
+        <!-- Decorative lines -->
+        <line x1="12" y1="54" x2="68" y2="54" stroke="#c8952a" stroke-width="1" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="nav-wordmark">TNI-<span>DIWAS</span></div>
+    <div class="nav-divider"></div>
+    <div class="nav-subtitle">Digital Imaging Warfare System</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#imaging">Imaging</a></li>
+    <li><a href="#integrations">Integrations</a></li>
+    <li><a href="#specs">Specs</a></li>
+  </ul>
+  <div class="nav-badge">PROTOTYPE — CLASSIFIED</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top: none;">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-layout">
+    <div class="hero-content fade-up">
+      <div class="hero-kicker">Tentara Nasional Indonesia — Digital Systems Command — 2025</div>
+      <h1 class="hero-title">
+        <span class="line-dark">DIGITAL</span>
+        <span class="line-red">IMAGING</span>
+        <span class="line-blue">WARFARE</span>
+        <span class="line-dark">SYSTEM</span>
+      </h1>
+      <p class="hero-desc">
+        TNI-DIWAS is a Rust-native mission-critical intelligence, surveillance, and reconnaissance
+        fusion platform — integrating SAR, EO/IR, and hyperspectral digital imaging with
+        Palantir Foundry AIP, augmented reality overlays, and real-time threat assessment
+        for Tentara Nasional Indonesia joint operations.
+      </p>
+      <div class="hero-actions">
+        <a href="#architecture" class="btn-primary">View Architecture</a>
+        <a href="#integrations" class="btn-ghost">Integration Map</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-stat-card glass">
+        <div class="stat-val">&lt; 80ms</div>
+        <div class="stat-label">End-to-End Fusion Latency</div>
+      </div>
+      <div class="hero-stat-card glass">
+        <div class="stat-val">512</div>
+        <div class="stat-label">Concurrent ISR Feeds</div>
+      </div>
+      <div class="hero-stat-card glass">
+        <div class="stat-val">AES-256</div>
+        <div class="stat-label">GCM Encrypted Transport</div>
+      </div>
+      <div class="hero-stat-card glass">
+        <div class="stat-val">Rust</div>
+        <div class="stat-label">Zero-Cost Abstractions — No GC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="section-kicker">System Architecture — 01</div>
+  <h2 class="section-title">Platform Architecture</h2>
+  <p class="section-sub">
+    A five-layer Rust-native stack spanning sensor ingestion, digital imaging pipeline,
+    multi-source fusion engine, external platform integration, and AR field output.
+  </p>
+
+  <!-- DIAGRAM 1: Full System Stack -->
+  <div class="diagram-card glass" data-label="DIAGRAM 01 — SYSTEM STACK">
+    <div class="diagram-title">TNI-DIWAS — FULL SYSTEM ARCHITECTURE</div>
+    <svg class="diag" viewBox="0 0 1060 600" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="lgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0L0 0 0 40" fill="none" stroke="rgba(26,79,160,0.06)" stroke-width="1"/>
+        </pattern>
+        <marker id="arr-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#cc0001"/>
+        </marker>
+        <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#1a4fa0"/>
+        </marker>
+        <marker id="arr-gold" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#c8952a"/>
+        </marker>
+        <filter id="card-shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.10"/>
+        </filter>
+      </defs>
+      <rect width="1060" height="600" fill="url(#lgrid)"/>
+
+      <!-- LAYER 5 — FIELD OUTPUT / AR -->
+      <rect x="30" y="30" width="1000" height="82" rx="10" fill="rgba(255,255,255,0.7)" stroke="rgba(14,124,90,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="50" y="54" font-family="Courier New" font-size="9" fill="#0e7c5a" letter-spacing="3">LAYER 5 — FIELD OUTPUT</text>
+      <rect x="60"  y="62" width="185" height="38" rx="6" fill="rgba(14,124,90,0.08)" stroke="rgba(14,124,90,0.4)" stroke-width="1"/>
+      <text x="152" y="79" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">AR OVERLAY ENGINE</text>
+      <text x="152" y="93" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">WebXR / HoloLens 2</text>
+      <rect x="265" y="62" width="185" height="38" rx="6" fill="rgba(14,124,90,0.08)" stroke="rgba(200,149,42,0.35)" stroke-width="1"/>
+      <text x="357" y="79" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">DISPATCH CONSOLE</text>
+      <text x="357" y="93" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Web Dashboard — Axum SSE</text>
+      <rect x="470" y="62" width="185" height="38" rx="6" fill="rgba(14,124,90,0.08)" stroke="rgba(200,149,42,0.35)" stroke-width="1"/>
+      <text x="562" y="79" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">MOBILE FIELD APP</text>
+      <text x="562" y="93" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Android NDK / Rust FFI</text>
+      <rect x="675" y="62" width="185" height="38" rx="6" fill="rgba(14,124,90,0.08)" stroke="rgba(200,149,42,0.35)" stroke-width="1"/>
+      <text x="767" y="79" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">SENTINEL ALERT BUS</text>
+      <text x="767" y="93" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Kafka + WebSocket Push</text>
+      <rect x="880" y="62" width="140" height="38" rx="6" fill="rgba(14,124,90,0.08)" stroke="rgba(200,149,42,0.35)" stroke-width="1"/>
+      <text x="950" y="79" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">SIGACT LOG</text>
+      <text x="950" y="93" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">PostgreSQL + PostGIS</text>
+
+      <!-- LAYER 4 — INTEGRATION -->
+      <rect x="30" y="128" width="1000" height="82" rx="10" fill="rgba(255,255,255,0.7)" stroke="rgba(200,149,42,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="50" y="152" font-family="Courier New" font-size="9" fill="#c8952a" letter-spacing="3">LAYER 4 — EXTERNAL INTEGRATION</text>
+      <rect x="60"  y="160" width="185" height="38" rx="6" fill="rgba(200,149,42,0.07)" stroke="rgba(200,149,42,0.4)" stroke-width="1"/>
+      <text x="152" y="177" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">PALANTIR FOUNDRY</text>
+      <text x="152" y="191" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Ontology Sync + AIP Agent</text>
+      <rect x="265" y="160" width="185" height="38" rx="6" fill="rgba(200,149,42,0.07)" stroke="rgba(200,149,42,0.3)" stroke-width="1"/>
+      <text x="357" y="177" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">ESRI ARCGIS</text>
+      <text x="357" y="191" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">GeoEvent + Feature Service</text>
+      <rect x="470" y="160" width="185" height="38" rx="6" fill="rgba(200,149,42,0.07)" stroke="rgba(200,149,42,0.3)" stroke-width="1"/>
+      <text x="562" y="177" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">NATO STANAG 4559</text>
+      <text x="562" y="191" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">ISR Interop Standard</text>
+      <rect x="675" y="160" width="185" height="38" rx="6" fill="rgba(200,149,42,0.07)" stroke="rgba(200,149,42,0.3)" stroke-width="1"/>
+      <text x="767" y="177" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">BIG DATA LAKE</text>
+      <text x="767" y="191" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">S3-compatible + Parquet</text>
+      <rect x="880" y="160" width="140" height="38" rx="6" fill="rgba(200,149,42,0.07)" stroke="rgba(200,149,42,0.3)" stroke-width="1"/>
+      <text x="950" y="177" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">LAPAN SAT API</text>
+      <text x="950" y="191" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">National Satellite Feed</text>
+
+      <!-- LAYER 3 — FUSION ENGINE -->
+      <rect x="30" y="226" width="1000" height="94" rx="10" fill="rgba(255,255,255,0.8)" stroke="rgba(204,0,1,0.5)" stroke-width="2" filter="url(#card-shadow)"/>
+      <text x="50" y="250" font-family="Courier New" font-size="9" fill="#cc0001" letter-spacing="3">LAYER 3 — SENSOR FUSION ENGINE (Rust Tokio — Async)</text>
+      <rect x="60"  y="258" width="155" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="137" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">TRACK CORRELATOR</text>
+      <text x="137" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Hungarian Algorithm</text>
+      <text x="137" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Multi-Sensor Fusion</text>
+      <rect x="230" y="258" width="155" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="307" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">KALMAN FILTER</text>
+      <text x="307" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">State Estimation</text>
+      <text x="307" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Track Prediction</text>
+      <rect x="400" y="258" width="155" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="477" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">THREAT ENGINE</text>
+      <text x="477" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Rules + ONNX DNN</text>
+      <text x="477" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">IFF Classification</text>
+      <rect x="570" y="258" width="155" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="647" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">TACTICAL PICTURE</text>
+      <text x="647" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">DashMap Live State</text>
+      <text x="647" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Broadcast Channel</text>
+      <rect x="740" y="258" width="155" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="817" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">GEO ENRICHMENT</text>
+      <text x="817" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">PostGIS + Proj4</text>
+      <text x="817" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Terrain Analysis</text>
+      <rect x="910" y="258" width="110" height="48" rx="6" fill="rgba(204,0,1,0.06)" stroke="rgba(204,0,1,0.35)" stroke-width="1.5"/>
+      <text x="965" y="278" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">KAFKA BUS</text>
+      <text x="965" y="292" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">rdkafka-rs</text>
+      <text x="965" y="302" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Event Stream</text>
+
+      <!-- LAYER 2 — IMAGING PIPELINE -->
+      <rect x="30" y="336" width="1000" height="94" rx="10" fill="rgba(255,255,255,0.7)" stroke="rgba(26,79,160,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="50" y="360" font-family="Courier New" font-size="9" fill="#1a4fa0" letter-spacing="3">LAYER 2 — DIGITAL IMAGING PIPELINE</text>
+      <rect x="60"  y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.35)" stroke-width="1"/>
+      <text x="134" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">SAR PROCESSOR</text>
+      <text x="134" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Range-Doppler / RDA</text>
+      <text x="134" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">CFAR Detection</text>
+      <rect x="222" y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.3)" stroke-width="1"/>
+      <text x="296" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">EO/IR PIPELINE</text>
+      <text x="296" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">imageproc-rs + CLAHE</text>
+      <text x="296" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">NUC / Flat-field Corr.</text>
+      <rect x="384" y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.3)" stroke-width="1"/>
+      <text x="458" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">OBJECT DETECT</text>
+      <text x="458" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">ONNX Runtime CUDA</text>
+      <text x="458" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">YOLOv9 INT8 Quant.</text>
+      <rect x="546" y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.3)" stroke-width="1"/>
+      <text x="620" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">CHANGE DETECT</text>
+      <text x="620" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">SAR Coherence + NDVI</text>
+      <text x="620" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Multi-temporal Diff.</text>
+      <rect x="708" y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.3)" stroke-width="1"/>
+      <text x="782" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">GEO REGISTER</text>
+      <text x="782" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">PROJ4 + RPC Model</text>
+      <text x="782" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">GeoTIFF / COG output</text>
+      <rect x="870" y="368" width="148" height="48" rx="6" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.3)" stroke-width="1"/>
+      <text x="944" y="387" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">HYPERSPECTRAL</text>
+      <text x="944" y="401" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">ndarray + HDF5</text>
+      <text x="944" y="411" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">256-band fusion</text>
+
+      <!-- LAYER 1 — SENSOR INGESTION -->
+      <rect x="30" y="446" width="1000" height="130" rx="10" fill="rgba(255,255,255,0.65)" stroke="rgba(0,0,0,0.12)" stroke-width="1" filter="url(#card-shadow)"/>
+      <text x="50" y="470" font-family="Courier New" font-size="9" fill="#8896aa" letter-spacing="3">LAYER 1 — SENSOR INGESTION</text>
+      <!-- Sensor cards -->
+      <rect x="60"  y="478" width="110" height="84" rx="8" fill="rgba(204,0,1,0.05)" stroke="rgba(204,0,1,0.3)" stroke-width="1.5"/>
+      <text x="115" y="500" font-family="Century Gothic" font-size="11" fill="#cc0001" text-anchor="middle" font-weight="700">SAR</text>
+      <text x="115" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">X-Band Radar</text>
+      <text x="115" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Satelit LAPAN</text>
+      <text x="115" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">CN-235 ISR Pod</text>
+      <text x="115" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Sentinel-1 ESA</text>
+
+      <rect x="188" y="478" width="110" height="84" rx="8" fill="rgba(26,79,160,0.05)" stroke="rgba(26,79,160,0.3)" stroke-width="1.5"/>
+      <text x="243" y="500" font-family="Century Gothic" font-size="11" fill="#1a4fa0" text-anchor="middle" font-weight="700">EO / IR</text>
+      <text x="243" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">UAV MALE Payload</text>
+      <text x="243" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">FLIR Thermal</text>
+      <text x="243" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Multispectral Cam</text>
+      <text x="243" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">FMV 1080p H.265</text>
+
+      <rect x="316" y="478" width="110" height="84" rx="8" fill="rgba(200,149,42,0.05)" stroke="rgba(200,149,42,0.35)" stroke-width="1.5"/>
+      <text x="371" y="500" font-family="Century Gothic" font-size="11" fill="#c8952a" text-anchor="middle" font-weight="700">AIS / RADAR</text>
+      <text x="371" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Maritime AIS</text>
+      <text x="371" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Coastal Radar</text>
+      <text x="371" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">VMS Fleet</text>
+      <text x="371" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">LRIT Satellite</text>
+
+      <rect x="444" y="478" width="110" height="84" rx="8" fill="rgba(14,124,90,0.05)" stroke="rgba(14,124,90,0.3)" stroke-width="1.5"/>
+      <text x="499" y="500" font-family="Century Gothic" font-size="11" fill="#0e7c5a" text-anchor="middle" font-weight="700">SIGINT</text>
+      <text x="499" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">RF Emitter Track</text>
+      <text x="499" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">ELINT Collection</text>
+      <text x="499" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Comms Intercept</text>
+      <text x="499" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">SDR Wideband</text>
+
+      <rect x="572" y="478" width="110" height="84" rx="8" fill="rgba(0,0,0,0.03)" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+      <text x="627" y="500" font-family="Century Gothic" font-size="11" fill="#4a5568" text-anchor="middle" font-weight="700">HUMINT</text>
+      <text x="627" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Field Reports</text>
+      <text x="627" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Agent Submissions</text>
+      <text x="627" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Structured SALUTE</text>
+      <text x="627" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">NLP Extraction</text>
+
+      <rect x="700" y="478" width="110" height="84" rx="8" fill="rgba(0,0,0,0.03)" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+      <text x="755" y="500" font-family="Century Gothic" font-size="11" fill="#4a5568" text-anchor="middle" font-weight="700">OSINT</text>
+      <text x="755" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Social Media Scan</text>
+      <text x="755" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Dark Web Monitor</text>
+      <text x="755" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Maritime Vessel DB</text>
+      <text x="755" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Flight Radar Feed</text>
+
+      <rect x="828" y="478" width="110" height="84" rx="8" fill="rgba(0,0,0,0.03)" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+      <text x="883" y="500" font-family="Century Gothic" font-size="11" fill="#4a5568" text-anchor="middle" font-weight="700">UAV MESH</text>
+      <text x="883" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Swarm Telemetry</text>
+      <text x="883" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">MALE / UCAV</text>
+      <text x="883" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">C2 Datalink</text>
+      <text x="883" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Waveform: SATCOM</text>
+
+      <rect x="946" y="478" width="76" height="84" rx="8" fill="rgba(0,0,0,0.03)" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+      <text x="984" y="500" font-family="Century Gothic" font-size="11" fill="#4a5568" text-anchor="middle" font-weight="700">CYBER</text>
+      <text x="984" y="514" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Network Mon.</text>
+      <text x="984" y="526" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">IDS / IPS</text>
+      <text x="984" y="538" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">SIEM Feed</text>
+      <text x="984" y="552" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">Threat Intel</text>
+
+      <!-- Vertical flow arrows -->
+      <line x1="530" y1="112" x2="530" y2="128" stroke="#c8952a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-gold)"/>
+      <line x1="530" y1="210" x2="530" y2="226" stroke="#cc0001" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+      <line x1="530" y1="320" x2="530" y2="336" stroke="#1a4fa0" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+      <line x1="530" y1="430" x2="530" y2="446" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Waveform decoration -->
+      <g transform="translate(1026, 270)">
+        <rect x="0" y="4" width="4" height="16" rx="1" fill="#cc0001" opacity="0.6" class="waveform-bar" style="animation-delay:0s"/>
+        <rect x="6" y="8" width="4" height="8" rx="1" fill="#cc0001" opacity="0.5" class="waveform-bar" style="animation-delay:0.2s"/>
+        <rect x="12" y="2" width="4" height="20" rx="1" fill="#cc0001" opacity="0.7" class="waveform-bar" style="animation-delay:0.4s"/>
+        <rect x="18" y="6" width="4" height="12" rx="1" fill="#cc0001" opacity="0.5" class="waveform-bar" style="animation-delay:0.6s"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- DIAGRAM 2: Rust Module Graph -->
+  <div class="diagram-card glass" data-label="DIAGRAM 02 — RUST MODULE GRAPH">
+    <div class="diagram-title">RUST CRATE ARCHITECTURE — MODULE DEPENDENCY GRAPH</div>
+    <svg class="diag" viewBox="0 0 1060 340" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1060" height="340" fill="url(#lgrid)"/>
+      <defs>
+        <marker id="dep-arrow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+          <polygon points="0 0, 7 2.5, 0 5" fill="#8896aa"/>
+        </marker>
+      </defs>
+
+      <!-- Central lib crate -->
+      <rect x="430" y="120" width="200" height="70" rx="10" fill="rgba(204,0,1,0.08)" stroke="#cc0001" stroke-width="2" filter="url(#card-shadow)"/>
+      <text x="530" y="148" font-family="Century Gothic" font-size="14" fill="#cc0001" text-anchor="middle" font-weight="700">diwas_core</text>
+      <text x="530" y="164" font-family="Courier New" font-size="9" fill="#8896aa" text-anchor="middle">lib.rs — Public API</text>
+      <text x="530" y="178" font-family="Courier New" font-size="9" fill="#8896aa" text-anchor="middle">DiwasContext, ClassificationLevel</text>
+
+      <!-- Bins -->
+      <rect x="100" y="30" width="160" height="50" rx="8" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.4)" stroke-width="1.5"/>
+      <text x="180" y="52" font-family="Century Gothic" font-size="12" fill="#1a4fa0" text-anchor="middle" font-weight="700">diwas-server</text>
+      <text x="180" y="68" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">main.rs / axum REST+WS</text>
+
+      <rect x="800" y="30" width="160" height="50" rx="8" fill="rgba(26,79,160,0.07)" stroke="rgba(26,79,160,0.4)" stroke-width="1.5"/>
+      <text x="880" y="52" font-family="Century Gothic" font-size="12" fill="#1a4fa0" text-anchor="middle" font-weight="700">diwas-sentinel</text>
+      <text x="880" y="68" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">sentinel/main.rs / alert daemon</text>
+
+      <!-- Sub-modules -->
+      <rect x="30"  y="160" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="95"  y="180" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">imaging</text>
+      <text x="95"  y="196" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">SAR / EO-IR / OD</text>
+
+      <rect x="185" y="160" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="250" y="180" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">fusion</text>
+      <text x="250" y="196" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Kalman / Correlator</text>
+
+      <rect x="340" y="240" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="405" y="260" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">api</text>
+      <text x="405" y="276" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">REST / WS handlers</text>
+
+      <rect x="590" y="240" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="655" y="260" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">palantir</text>
+      <text x="655" y="276" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Foundry / AIP client</text>
+
+      <rect x="745" y="160" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="810" y="180" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">ar</text>
+      <text x="810" y="196" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">WebXR / HoloLens</text>
+
+      <rect x="900" y="160" width="130" height="46" rx="7" fill="white" stroke="var(--border2)" stroke-width="1"/>
+      <text x="965" y="180" font-family="Century Gothic" font-size="11" fill="#0f1923" text-anchor="middle" font-weight="700">crypto</text>
+      <text x="965" y="196" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">AES-GCM / x25519</text>
+
+      <!-- External crates row -->
+      <rect x="60"  y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="110" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">tokio 1.40</text>
+
+      <rect x="180" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="230" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">axum 0.7</text>
+
+      <rect x="300" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="350" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">ort 2.0 (ONNX)</text>
+
+      <rect x="420" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="470" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">sqlx 0.8</text>
+
+      <rect x="540" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="590" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">rdkafka 0.36</text>
+
+      <rect x="660" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="710" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">tonic 0.12</text>
+
+      <rect x="780" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="830" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">aes-gcm 0.10</text>
+
+      <rect x="900" y="290" width="100" height="36" rx="5" fill="rgba(14,124,90,0.06)" stroke="rgba(14,124,90,0.3)" stroke-width="1"/>
+      <text x="950" y="314" font-family="Courier New" font-size="9" fill="#0e7c5a" text-anchor="middle">geo + geojson</text>
+
+      <!-- Dependency arrows -->
+      <line x1="180" y1="80" x2="430" y2="140" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="880" y1="80" x2="630" y2="140" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="160" y1="183" x2="430" y2="165" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="315" y1="183" x2="430" y2="165" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="470" y1="240" x2="500" y2="190" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="590" y1="263" x2="560" y2="190" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="745" y1="183" x2="630" y2="165" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+      <line x1="900" y1="183" x2="630" y2="165" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#dep-arrow)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section id="integrations">
+  <div class="section-kicker">External Integrations — 02</div>
+  <h2 class="section-title">Platform Integrations</h2>
+  <p class="section-sub">
+    TNI-DIWAS integrates with Palantir Foundry AIP, ESRI ArcGIS, LAPAN satellite data,
+    NATO STANAG standards, and AR platforms — all over mutual TLS with AES-256-GCM encrypted payloads.
+  </p>
+
+  <div class="integrations-row">
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#0e7c5a;"></div>
+      Palantir Foundry AIP
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#1a4fa0;"></div>
+      ESRI ArcGIS GeoEvent
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#c8952a;"></div>
+      LAPAN Satellite API
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#cc0001;"></div>
+      NATO STANAG 4559
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#6b46c1;"></div>
+      Microsoft HoloLens 2
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#0e7c5a;"></div>
+      Sentinel-1 ESA SAR
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#1a4fa0;"></div>
+      WebXR Device API
+    </div>
+    <div class="integration-badge">
+      <div class="int-dot" style="background:#8896aa;"></div>
+      Apache Kafka
+    </div>
+  </div>
+
+  <!-- DIAGRAM 3: Integration Map -->
+  <div class="diagram-card glass" data-label="DIAGRAM 03 — INTEGRATION MAP">
+    <div class="diagram-title">EXTERNAL PLATFORM INTEGRATION TOPOLOGY</div>
+    <svg class="diag" viewBox="0 0 1060 380" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1060" height="380" fill="url(#lgrid)"/>
+
+      <!-- Central DIWAS Core -->
+      <rect x="390" y="140" width="280" height="80" rx="12" fill="rgba(204,0,1,0.09)" stroke="#cc0001" stroke-width="2.5" filter="url(#card-shadow)"/>
+      <text x="530" y="172" font-family="Century Gothic" font-size="16" fill="#cc0001" text-anchor="middle" font-weight="700">TNI-DIWAS CORE</text>
+      <text x="530" y="192" font-family="Courier New" font-size="9" fill="#8896aa" text-anchor="middle">Rust / Tokio Async Runtime</text>
+      <text x="530" y="207" font-family="Courier New" font-size="9" fill="#8896aa" text-anchor="middle">AES-256-GCM  |  mTLS 1.3</text>
+
+      <!-- Palantir -->
+      <rect x="30"  y="40"  width="190" height="70" rx="10" fill="white" stroke="rgba(200,149,42,0.5)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="125" y="67"  font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">PALANTIR FOUNDRY</text>
+      <text x="125" y="83"  font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Ontology Objects + AIP Agent</text>
+      <text x="125" y="97"  font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">OAuth2 / REST + gRPC</text>
+
+      <!-- ArcGIS -->
+      <rect x="30"  y="145" width="190" height="70" rx="10" fill="white" stroke="rgba(26,79,160,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="125" y="172" font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">ESRI ARCGIS</text>
+      <text x="125" y="188" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">GeoEvent Server</text>
+      <text x="125" y="202" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Feature Service REST API</text>
+
+      <!-- LAPAN -->
+      <rect x="30"  y="250" width="190" height="70" rx="10" fill="white" stroke="rgba(14,124,90,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="125" y="277" font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">LAPAN / BRIN SAT</text>
+      <text x="125" y="293" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">SAR + Optical Tasking</text>
+      <text x="125" y="307" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">STAC API / COG GeoTIFF</text>
+
+      <!-- HoloLens / AR -->
+      <rect x="840" y="40"  width="190" height="70" rx="10" fill="white" stroke="rgba(107,70,193,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="935" y="67"  font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">HOLOLENS 2 / AR</text>
+      <text x="935" y="83"  font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">WebXR Device API</text>
+      <text x="935" y="97"  font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">MIL-STD-2525D Symbols</text>
+
+      <!-- Mobile Field -->
+      <rect x="840" y="145" width="190" height="70" rx="10" fill="white" stroke="rgba(26,79,160,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="935" y="172" font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">FIELD MOBILE APP</text>
+      <text x="935" y="188" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">Android NDK / Rust FFI</text>
+      <text x="935" y="202" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">WebSocket SA Stream</text>
+
+      <!-- NATO -->
+      <rect x="840" y="250" width="190" height="70" rx="10" fill="white" stroke="rgba(200,149,42,0.4)" stroke-width="1.5" filter="url(#card-shadow)"/>
+      <text x="935" y="277" font-family="Century Gothic" font-size="13" fill="#0f1923" text-anchor="middle" font-weight="700">NATO STANAG 4559</text>
+      <text x="935" y="293" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">ISR Library Standard</text>
+      <text x="935" y="307" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">NSIL / NIEM + MISB</text>
+
+      <!-- Kafka / DB bottom -->
+      <rect x="310" y="310" width="160" height="56" rx="9" fill="white" stroke="var(--border2)" stroke-width="1" filter="url(#card-shadow)"/>
+      <text x="390" y="336" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">KAFKA BUS</text>
+      <text x="390" y="352" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">rdkafka — Event Stream</text>
+
+      <rect x="590" y="310" width="160" height="56" rx="9" fill="white" stroke="var(--border2)" stroke-width="1" filter="url(#card-shadow)"/>
+      <text x="670" y="336" font-family="Century Gothic" font-size="12" fill="#0f1923" text-anchor="middle" font-weight="700">POSTGIS DB</text>
+      <text x="670" y="352" font-family="Courier New" font-size="8" fill="#8896aa" text-anchor="middle">sqlx — Geospatial Store</text>
+
+      <!-- Connection lines with animated dots -->
+      <line x1="220" y1="75"  x2="390" y2="165" stroke="#c8952a" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="220" y1="180" x2="390" y2="180" stroke="#1a4fa0" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="220" y1="285" x2="390" y2="195" stroke="#0e7c5a" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="670" y1="75"  x2="840" y2="75"  stroke="#6b46c1" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="670" y1="180" x2="840" y2="180" stroke="#1a4fa0" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="670" y1="285" x2="840" y2="285" stroke="#c8952a" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <line x1="470" y1="220" x2="390" y2="310" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="590" y1="220" x2="670" y2="310" stroke="#8896aa" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Animated data dots -->
+      <circle r="5" fill="#cc0001" opacity="0.8">
+        <animateMotion dur="3s" repeatCount="indefinite" path="M220,180 L390,180"/>
+      </circle>
+      <circle r="4" fill="#1a4fa0" opacity="0.7">
+        <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.8s" path="M670,180 L840,180"/>
+      </circle>
+      <circle r="4" fill="#c8952a" opacity="0.7">
+        <animateMotion dur="3.5s" repeatCount="indefinite" begin="1.2s" path="M220,75 L390,165"/>
+      </circle>
+
+      <!-- Protocol labels on lines -->
+      <rect x="264" y="162" width="60" height="18" rx="3" fill="white" stroke="var(--border)" stroke-width="1"/>
+      <text x="294" y="175" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">REST+gRPC</text>
+      <rect x="720" y="162" width="60" height="18" rx="3" fill="white" stroke="var(--border)" stroke-width="1"/>
+      <text x="750" y="175" font-family="Courier New" font-size="7" fill="#8896aa" text-anchor="middle">WebSocket</text>
+    </svg>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="imaging">
+  <div class="section-kicker">Core Capabilities — 03</div>
+  <h2 class="section-title">Digital Imaging Capabilities</h2>
+  <p class="section-sub">
+    Six core imaging and fusion capabilities inspired by Anduril's approach to autonomous sensing —
+    each implemented in safe Rust with zero garbage collection and deterministic latency.
+  </p>
+
+  <div class="features-grid">
+    <div class="feature-card glass">
+      <div class="feat-num">01</div>
+      <div class="feat-title">SAR All-Weather Imaging</div>
+      <div class="feat-body">Range-Doppler Algorithm processing of X-band synthetic aperture radar data from LAPAN satellite and CN-235 ISR pods. CFAR target detection with coherent change detection for activity monitoring through cloud and darkness — no optical dependency.</div>
+      <div class="feat-tag">SAR / CFAR / RDA</div>
+    </div>
+    <div class="feature-card glass">
+      <div class="feat-num">02</div>
+      <div class="feat-title">EO/IR Object Detection</div>
+      <div class="feat-body">YOLOv9 quantized INT8 model running via ONNX Runtime with CUDA acceleration. Detects surface vessels, aircraft, vehicles, and personnel from EO, thermal IR, and FMV feeds. 94ms average inference time on embedded GPU.</div>
+      <div class="feat-tag">ONNX / YOLOv9 / CUDA</div>
+    </div>
+    <div class="feature-card glass">
+      <div class="feat-num">03</div>
+      <div class="feat-title">Multi-Source Fusion</div>
+      <div class="feat-body">Kalman filter state estimation with Hungarian algorithm multi-target tracking correlates AIS, radar, EO/IR, SIGINT, and HUMINT reports into a single unified track. Thread-safe DashMap tactical picture shared across all async Tokio tasks.</div>
+      <div class="feat-tag">Kalman / Hungarian / DashMap</div>
+    </div>
+    <div class="feature-card glass">
+      <div class="feat-num">04</div>
+      <div class="feat-title">AR Field Overlay</div>
+      <div class="feat-body">Real-time MIL-STD-2525D symbology overlay for Microsoft HoloLens 2 and Android AR via WebXR Device API. Haversine range and bearing computation per frame for all entities within 10km of the operator. Pushes 60 AROverlayFrames per second over WebSocket.</div>
+      <div class="feat-tag">WebXR / MIL-STD-2525D</div>
+    </div>
+    <div class="feature-card glass">
+      <div class="feat-num">05</div>
+      <div class="feat-title">Palantir AIP Integration</div>
+      <div class="feat-body">Bidirectional Palantir Foundry Ontology sync pushes fused tracks as typed objects via the Foundry Data Connection API. The AIP Agent API provides natural language threat assessment narratives to dispatch operators without requiring structured query skills.</div>
+      <div class="feat-tag">Foundry / AIP / OAuth2</div>
+    </div>
+    <div class="feature-card glass">
+      <div class="feat-num">06</div>
+      <div class="feat-title">Hyperspectral Analysis</div>
+      <div class="feat-body">256-band hyperspectral imagery processing via ndarray and HDF5 for vegetation camouflage detection, material discrimination, and environmental mapping. Spectral unmixing identifies concealed installations invisible to standard EO sensors.</div>
+      <div class="feat-tag">ndarray / HDF5 / Spectral</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="section-kicker">Technical Specifications — 04</div>
+  <h2 class="section-title">Specifications</h2>
+  <p class="section-sub">Runtime performance targets and Rust dependency manifest for production deployment.</p>
+
+  <div class="specs-grid">
+    <div class="spec-card glass">
+      <div class="spec-card-title">RUNTIME PERFORMANCE</div>
+      <div class="spec-row"><span class="spec-key">End-to-end fusion latency</span><span class="spec-val">under 80ms</span></div>
+      <div class="spec-row"><span class="spec-key">EO/IR detection throughput</span><span class="spec-val">30 frames/sec per stream</span></div>
+      <div class="spec-row"><span class="spec-key">Concurrent ISR feeds</span><span class="spec-val">512 simultaneous</span></div>
+      <div class="spec-row"><span class="spec-key">Tracks in tactical picture</span><span class="spec-val">50,000 live tracks</span></div>
+      <div class="spec-row"><span class="spec-key">AR overlay frame rate</span><span class="spec-val">60 Hz per operator</span></div>
+      <div class="spec-row"><span class="spec-key">Palantir sync interval</span><span class="spec-val">500ms batch push</span></div>
+      <div class="spec-row"><span class="spec-key">Binary size (release)</span><span class="spec-val">under 12 MB stripped</span></div>
+      <div class="spec-row"><span class="spec-key">Memory footprint idle</span><span class="spec-val">under 180 MB RSS</span></div>
+    </div>
+    <div class="spec-card glass">
+      <div class="spec-card-title">RUST DEPENDENCY VERSIONS</div>
+      <div class="spec-row"><span class="spec-key">tokio</span><span class="spec-val">1.40 — full features</span></div>
+      <div class="spec-row"><span class="spec-key">axum</span><span class="spec-val">0.7 — ws + multipart</span></div>
+      <div class="spec-row"><span class="spec-key">tonic (gRPC)</span><span class="spec-val">0.12 — TLS + transport</span></div>
+      <div class="spec-row"><span class="spec-key">ort (ONNX Runtime)</span><span class="spec-val">2.0 — CUDA backend</span></div>
+      <div class="spec-row"><span class="spec-key">sqlx</span><span class="spec-val">0.8 — PostgreSQL + PostGIS</span></div>
+      <div class="spec-row"><span class="spec-key">rdkafka</span><span class="spec-val">0.36 — cmake-build</span></div>
+      <div class="spec-row"><span class="spec-key">aes-gcm</span><span class="spec-val">0.10 — AES-256-GCM</span></div>
+      <div class="spec-row"><span class="spec-key">Rust edition</span><span class="spec-val">2021</span></div>
+    </div>
+    <div class="spec-card glass">
+      <div class="spec-card-title">SECURITY</div>
+      <div class="spec-row"><span class="spec-key">Transport encryption</span><span class="spec-val">TLS 1.3 mutual auth</span></div>
+      <div class="spec-row"><span class="spec-key">Payload encryption</span><span class="spec-val">AES-256-GCM</span></div>
+      <div class="spec-row"><span class="spec-key">Key agreement</span><span class="spec-val">x25519-dalek ECDH</span></div>
+      <div class="spec-row"><span class="spec-key">Auth standard</span><span class="spec-val">OAuth2 client credentials</span></div>
+      <div class="spec-row"><span class="spec-key">Classification levels</span><span class="spec-val">5 — Unclassified to TopSecret</span></div>
+      <div class="spec-row"><span class="spec-key">Audit log</span><span class="spec-val">PostgreSQL append-only</span></div>
+      <div class="spec-row"><span class="spec-key">Memory safety</span><span class="spec-val">Rust borrow checker — no CVE</span></div>
+      <div class="spec-row"><span class="spec-key">Panic mode (release)</span><span class="spec-val">abort — no stack unwind</span></div>
+    </div>
+    <div class="spec-card glass">
+      <div class="spec-card-title">DEPLOYMENT</div>
+      <div class="spec-row"><span class="spec-key">Container</span><span class="spec-val">Docker / Podman OCI</span></div>
+      <div class="spec-row"><span class="spec-key">Orchestration</span><span class="spec-val">Kubernetes 1.30+</span></div>
+      <div class="spec-row"><span class="spec-key">CI/CD</span><span class="spec-val">GitHub Actions — cargo clippy + test</span></div>
+      <div class="spec-row"><span class="spec-key">Target arch</span><span class="spec-val">x86_64-unknown-linux-gnu</span></div>
+      <div class="spec-row"><span class="spec-key">GPU requirement</span><span class="spec-val">NVIDIA A10G / RTX 4090</span></div>
+      <div class="spec-row"><span class="spec-key">Min RAM</span><span class="spec-val">32 GB ECC</span></div>
+      <div class="spec-row"><span class="spec-key">Network</span><span class="spec-val">10 GbE fiber minimum</span></div>
+      <div class="spec-row"><span class="spec-key">Air gap capable</span><span class="spec-val">Yes — fully offline mode</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">TNI-<span>DIWAS</span></div>
+    <div class="footer-copy" style="margin-top: 6px;">TENTARA NASIONAL INDONESIA — DIGITAL SYSTEMS COMMAND</div>
+  </div>
+  <div class="footer-copy" style="text-align: right;">
+    <div>DIGITAL IMAGING WARFARE AND AWARENESS SYSTEM</div>
+    <div style="margin-top: 4px;">PROTOTYPE — RESTRICTED — REVISION 1.0 — 2025</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.feature-card, .spec-card, .proto-row, .integration-badge').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(14px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
